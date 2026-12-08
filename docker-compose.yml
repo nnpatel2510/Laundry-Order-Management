@@ -1,0 +1,44 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: laundry_db
+      MYSQL_USER: laundry
+      MYSQL_PASSWORD: laundry-local
+      MYSQL_ROOT_PASSWORD: local-root-only
+    ports:
+      - "3308:3306"
+    volumes:
+      - laundry_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -plocal-root-only --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/laundry_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: laundry
+      DB_PASSWORD: laundry-local
+      JWT_SECRET: ${JWT_SECRET:-local-development-change-this-secret-to-a-random-key-32chars}
+      FRONTEND_ORIGIN: "http://localhost:5173,http://127.0.0.1:5173"
+      DEMO_ADMIN_EMAIL: ${DEMO_ADMIN_EMAIL:-admin@laundry.local}
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-Laundry123!}
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+volumes:
+  laundry_mysql:
