@@ -1,0 +1,29 @@
+{
+  "properties": [
+    {
+      "name": "app.jwt.secret",
+      "type": "java.lang.String",
+      "description": "Secret used to sign and verify authentication tokens."
+    },
+    {
+      "name": "app.jwt.expiration-minutes",
+      "type": "java.lang.Long",
+      "description": "Number of minutes before an authentication token expires."
+    },
+    {
+      "name": "app.cors.allowed-origin",
+      "type": "java.lang.String",
+      "description": "Comma-separated list of browser origins allowed to call the API."
+    },
+    {
+      "name": "app.demo.admin-email",
+      "type": "java.lang.String",
+      "description": "Email used for the local demo administrator account."
+    },
+    {
+      "name": "app.demo.admin-password",
+      "type": "java.lang.String",
+      "description": "Password used for the local demo administrator account."
+    }
+  ]
+}
